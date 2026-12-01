@@ -1,0 +1,35 @@
+class Turma:
+    def __init__(self, nome_turma):
+        self.nome_turma = nome_turma
+        self.alunos = []
+        self.notas = []
+
+    def adicionar_alunos(self,nome,notas):
+        self.alunos.append(nome)
+        self.notas.append(notas)
+
+    def media_turma(self):
+        if len(self.notas) == 0:
+            return 0
+        else:
+            return sum(self.notas) / len(self.notas)
+
+    def melhor_aluno(self):
+        melhor_indice = 0
+        for i in range(1, len(self.notas)):
+            if self.notas[i] > self.notas[melhor_indice]:
+                melhor_indice = i
+        return self.alunos[melhor_indice]
+    # indice = self.notas.index(max(self.notas))
+    # return self.alunos[indice]
+
+    def exibir_turma(self):
+        print(f"Turma: {self.nome_turma}")
+        for i in range(len(self.alunos)):
+            print(f" {self.alunos[i]} - Nota: {self.notas[i]:.1f}")
+
+turma = Turma("Turma A")
+turma.adicionar_alunos("Rian",7)
+turma.adicionar_alunos("Raissa",4)
+
+turma.exibir_turma()
