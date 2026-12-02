@@ -33,10 +33,21 @@ class Produto: #NÃO FAÇO A MENOR IDEIA PQ PRECISA FICAR ASSIM, MAS NAO MEXE NE
         else:
             print("O estoque não pode negativo!")
 
-    def exibir(self): #Exibe todos os atributos de um produto
+    #Exibe todos os atributos de um produto
+    def exibir(self): 
         print(f"Nome: {self.__nome}")
         print(f"Preço: {self.__preco:.2f}")
         print(f"Estoque: {self.__estoque}")
+
+    #Aplica Desconto no produto desejado
+    def desconto(self):
+        des = float(input("Digite o desconto que deseja: "))
+        if des >= 0 and des <= 100:
+            precoD = self.__preco *(des / 100)
+            self.__preco -= precoD
+            print(f"Desconto de {des}% Aplicado!")
+        else:
+            print("Digite um valor válido para o desconto!")
 
 produtos = [] #Salva os produtos cadastrados em um vetor
 cont = 0
@@ -53,6 +64,7 @@ while cont <= 2:
                         "2 - Mudar preço\n"
                         "3 - Mudar estoque\n"
                         "4 - Mostrar produtos\n"
+                        "5 - Aplicar Desconto\n"
                         "0 - Sair\n"
                     "Digite a opção que deseja: "))
             print("-" * 20)
@@ -86,7 +98,7 @@ while cont <= 2:
             #Muda o estoque do produto através do nome
             elif op == 3:
                 if len(produtos) >= 1:
-                    pj = input("Digite o nome do produto que deseja fazer a mudança: ")
+                    p = input("Digite o nome do produto que deseja fazer a mudança: ")
                     print("-" * 20)
                     for i in produtos:
                         if i.get_nome() == p:
@@ -105,6 +117,18 @@ while cont <= 2:
                         i.exibir()
                 else:
                     print("Não há produtos cadastrados!")
+
+            elif op == 5:
+                if len(produtos) >= 1:
+                    p = input("Digite o nome do produto que deseja aplicar o desconto: ")
+                    print("-" * 20)
+                    for i in produtos:
+                        if i.get_nome() == p:
+                            i.desconto()
+                            break
+                    else:
+                        print("Digite o nome de um produto cadastrado!")
+                    
                     
 
             elif op == 0:
