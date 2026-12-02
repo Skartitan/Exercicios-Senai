@@ -34,4 +34,4 @@ P1 = Produto("Macarrão",21,4)
 P2 = Produto("Arroz",24,8)
 P3 = Produto("Feijão",27,9)
 
-P1.get_nome()
+print(P1.get_nome())
