@@ -17,16 +17,16 @@ class Produto: #NÃO FAÇO A MENOR IDEIA PQ PRECISA FICAR ASSIM, MAS NAO MEXE NE
     
     #Muda o preço de um produto, KARALHOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
     def set_preco(self):
-            mud = int(input("Digite o preço que deseja colocar: "))
+            mud = float(input("Digite o preço que deseja colocar: "))
             if mud >= 0:
                 self.__preco = mud
-                print(f"O novo valor do produto é: {self.__preco}")
+                print(f"O novo valor do produto é: {self.__preco:.2f}") 
             else:
                 print("Preço não pode ser negativo!")
 
     #Muda o estoque de um produto
     def set_estoque(self):
-        mud = int(input("Digite o preço que deseja colocar: "))
+        mud = int(input("Digite a quantidade do estoque que deseja colocar: "))
         if mud >= 0:
             self.__estoque = mud
             print(f"O novo estoque do produto é: {self.__estoque}")
@@ -35,7 +35,7 @@ class Produto: #NÃO FAÇO A MENOR IDEIA PQ PRECISA FICAR ASSIM, MAS NAO MEXE NE
 
     def exibir(self): #Exibe todos os atributos de um produto
         print(f"Nome: {self.__nome}")
-        print(f"Preço: {self.__preco}")
+        print(f"Preço: {self.__preco:.2f}")
         print(f"Estoque: {self.__estoque}")
 
 produtos = [] #Salva os produtos cadastrados em um vetor
@@ -60,7 +60,7 @@ while cont <= 2:
             #So adiciona novos produtos, nem tão simples
             if op == 1:
                 n = input("Digite o nome do item: ")
-                p = int(input("Digite o preço do item: "))
+                p = float(input("Digite o preço do item: "))
                 est = int(input("Digite a quantidade do estoque: "))
                 if len(n) >= 2 and len(n) <= 100 and p >= 0 and est >= 0: #Não achei nenhuma forma melhor pra fazer isso aq
                     produtos.append(Produto(n,p,est))
@@ -77,6 +77,7 @@ while cont <= 2:
                     for i in produtos: #TOMA ESSE FOR E ELSE JUNTO AI FODASSE, AHAHAHHAHAHAAAHHHAHAH
                         if i.get_nome() == p:
                             i.set_preco()
+                            break
                     else:
                         print("Digite o nome de um produto cadastrado!")
                 else:
@@ -86,9 +87,13 @@ while cont <= 2:
             elif op == 3:
                 if len(produtos) >= 1:
                     pj = input("Digite o nome do produto que deseja fazer a mudança: ")
+                    print("-" * 20)
                     for i in produtos:
                         if i.get_nome() == p:
                             i.set_estoque()
+                            break
+                    else:
+                        print("Digite o nome de um produto cadastrado!")
                 else:
                     print("Não há produtos cadastrados!")
 
