@@ -19,8 +19,12 @@ class Produto: #NÃO FAÇO A MENOR IDEIA PQ PRECISA FICAR ASSIM, MAS NAO MEXE NE
     def set_preco(self):
             mud = float(input("Digite o preço que deseja colocar: "))
             if mud >= 0:
-                self.__preco = mud
-                print(f"O novo valor do produto é: {self.__preco:.2f}") 
+                d = input(f"Tem certeza que deseja alterar {mud}? (-s- para confirmar)")
+                if d == "s":
+                    self.__preco = mud
+                    print(f"O novo valor do produto é: {self.__preco:.2f}") 
+                else:
+                    print("O preço não foi alterado!")
             else:
                 print("Preço não pode ser negativo!")
 
@@ -28,8 +32,12 @@ class Produto: #NÃO FAÇO A MENOR IDEIA PQ PRECISA FICAR ASSIM, MAS NAO MEXE NE
     def set_estoque(self):
         mud = int(input("Digite a quantidade do estoque que deseja colocar: "))
         if mud >= 0:
-            self.__estoque = mud
-            print(f"O novo estoque do produto é: {self.__estoque}")
+            d = input(f"Tem certeza que deseja alterar o estoque para {mud}? (-s- para confirmar)")
+            if d == "s":
+                self.__estoque = mud
+                print(f"O novo estoque do produto é: {self.__estoque}"
+            else:
+                print(f"O Estoque não foi alterado!")
         else:
             print("O estoque não pode negativo!")
 
@@ -43,9 +51,13 @@ class Produto: #NÃO FAÇO A MENOR IDEIA PQ PRECISA FICAR ASSIM, MAS NAO MEXE NE
     def desconto(self):
         des = float(input("Digite o desconto que deseja: "))
         if des >= 0 and des <= 100:
-            precoD = self.__preco *(des / 100)
-            self.__preco -= precoD
-            print(f"Desconto de {des}% Aplicado!")
+                d = input(f"Tem certeza que deseja aplicar {des}% de desconto? (-s- para confirmar)")
+                if d == "s":
+                    precoD = self.__preco *(des / 100)
+                    self.__preco -= precoD
+                    print(f"Desconto de {des}% Aplicado!")
+                else:
+                    print("Desconto não aplicado!")
         else:
             print("Digite um valor válido para o desconto!")
 
