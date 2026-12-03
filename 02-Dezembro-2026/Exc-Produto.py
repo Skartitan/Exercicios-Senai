@@ -35,7 +35,7 @@ class Produto: #NÃO FAÇO A MENOR IDEIA PQ PRECISA FICAR ASSIM, MAS NAO MEXE NE
             d = input(f"Tem certeza que deseja alterar o estoque para {mud}? (-s- para confirmar)")
             if d == "s":
                 self.__estoque = mud
-                print(f"O novo estoque do produto é: {self.__estoque}"
+                print(f"O novo estoque do produto é: {self.__estoque}")
             else:
                 print(f"O Estoque não foi alterado!")
         else:
