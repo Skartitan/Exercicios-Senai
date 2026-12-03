@@ -1,3 +1,5 @@
+from datetime import date
+
 class Produto: #NÃO FAÇO A MENOR IDEIA PQ PRECISA FICAR ASSIM, MAS NAO MEXE NESSA POHAAAAAAAAAAAAAAAAAAAAAAAAA, Talvez seja pq eu defino la embaixo e nao aq
     def __init__(self,nome,preco,estoque):
         self.__nome = nome
@@ -61,97 +63,138 @@ class Produto: #NÃO FAÇO A MENOR IDEIA PQ PRECISA FICAR ASSIM, MAS NAO MEXE NE
         else:
             print("Digite um valor válido para o desconto!")
 
+#Classe com herança
+class ProdutoPerecivel(Produto):
+    def __init__(self, nome, preco, estoque,data_validade):
+        super().__init__(nome, preco, estoque)
+        self.__validade = data_validade
+
+    #Puxa a data de validade
+    def get_data_validade(self):
+        return self.__validade
+
+    #Muda a data de validade
+    def set_data_validade(self,data):
+        if isinstance(data, date):
+            self.__validade = data
+        else:
+            print("validade deve ser um objeto date(aaaa,mm,dd)")
+
+    def esta_vencido(self):
+
+        return date.today() > self.__validade
+
+    def exibir(self):
+        super().exibir()
+        print(f"Validade: {self.__validade}")
+        if self.esta_vencido():
+            print("Produto Vencido!")
+        else:
+            print("Produto dentro do prazo.")
+
+class ProdutoEletronico(Produto):
+    def __init__(self, nome, preco, estoque,garantia_meses):
+        super().__init__(nome, preco, estoque)
+        self.__garantia = garantia_meses
+
+    def get_garantia_meses(self):
+        return self.__garantia
+
+    def set_garantia_meses(self,data):
+        if isinstance(self,data):
+            self.__garantia = data
+        else:
+            print("garantia deve ser um objeto date(aaaa,mm,dd)")
+
+
+
+
+
+
+
+
+
+
+            
+
 produtos = [] #Salva os produtos cadastrados em um vetor
-cont = 0
 
-while cont <= 2:
-    senha = input("Digite a senha para acessar:")
+while True:
+    #Te da as opções disponiveis
+    print("-" * 20)
+    op = int(input("1 - Cadastrar Produto\n" \
+                "2 - Mudar preço\n"
+                "3 - Mudar estoque\n"
+                "4 - Mostrar produtos\n"
+                "5 - Aplicar Desconto\n"
+                "0 - Sair\n"
+            "Digite a opção que deseja: "))
+    print("-" * 20)
 
-    if senha == "010104":
+    #So adiciona novos produtos, nem tão simples
+    if op == 1:
+        n = input("Digite o nome do item: ")
+        p = float(input("Digite o preço do item: "))
+        est = int(input("Digite a quantidade do estoque: "))
+        if len(n) >= 2 and len(n) <= 100 and p >= 0 and est >= 0: #Não achei nenhuma forma melhor pra fazer isso aq
+            produtos.append(Produto(n,p,est))
+        else:
+            print("Não foi possivel adicionar seu produto!\n"
+                "Requisitos: Nome - 2 a 100 caracteres -- preço >= 0 -- Estoque >= 0")
 
-        while True:
-            #Te da as opções disponiveis
-            print("-" * 20)
-            op = int(input("1 - Cadastrar item\n" \
-                        "2 - Mudar preço\n"
-                        "3 - Mudar estoque\n"
-                        "4 - Mostrar produtos\n"
-                        "5 - Aplicar Desconto\n"
-                        "0 - Sair\n"
-                    "Digite a opção que deseja: "))
-            print("-" * 20)
-
-            #So adiciona novos produtos, nem tão simples
-            if op == 1:
-                n = input("Digite o nome do item: ")
-                p = float(input("Digite o preço do item: "))
-                est = int(input("Digite a quantidade do estoque: "))
-                if len(n) >= 2 and len(n) <= 100 and p >= 0 and est >= 0: #Não achei nenhuma forma melhor pra fazer isso aq
-                    produtos.append(Produto(n,p,est))
-                else:
-                    print("Não foi possivel adicionar seu produto!\n"
-                        "Requisitos: Nome - 2 a 100 caracteres -- preço >= 0 -- Estoque >= 0")
-
-            #ODEIO ESSA POHA, get_nome serve para puxar fora da função, eu nao estou louco, VOCE ESTA
-            #Muda o preço do produto através do nome
-            elif op == 2:
-                if len(produtos) >= 1:
-                    p = input("Digite o nome do produto que deseja fazer a mudança: ")
-                    print("-" * 20)   
-                    for i in produtos: #TOMA ESSE FOR E ELSE JUNTO AI FODASSE, AHAHAHHAHAHAAAHHHAHAH
-                        if i.get_nome() == p:
-                            i.set_preco()
-                            break
-                    else:
-                        print("Digite o nome de um produto cadastrado!")
-                else:
-                    print("Não há produtos cadastrados!")
-
-            #Muda o estoque do produto através do nome
-            elif op == 3:
-                if len(produtos) >= 1:
-                    p = input("Digite o nome do produto que deseja fazer a mudança: ")
-                    print("-" * 20)
-                    for i in produtos:
-                        if i.get_nome() == p:
-                            i.set_estoque()
-                            break
-                    else:
-                        print("Digite o nome de um produto cadastrado!")
-                else:
-                    print("Não há produtos cadastrados!")
-
-
-            #Exibi a lista de produtos cadastrados
-            elif op == 4:
-                if len(produtos) >= 1:
-                    for i in produtos:
-                        i.exibir()
-                else:
-                    print("Não há produtos cadastrados!")
-
-            elif op == 5:
-                if len(produtos) >= 1:
-                    p = input("Digite o nome do produto que deseja aplicar o desconto: ")
-                    print("-" * 20)
-                    for i in produtos:
-                        if i.get_nome() == p:
-                            i.desconto()
-                            break
-                    else:
-                        print("Digite o nome de um produto cadastrado!")
-                    
-                    
-
-            elif op == 0:
-                cont += 5
-                break
-
+    #ODEIO ESSA POHA, get_nome serve para puxar fora da função, eu nao estou louco, VOCE ESTA
+    #Muda o preço do produto através do nome
+    elif op == 2:
+        if len(produtos) >= 1:
+            p = input("Digite o nome do produto que deseja fazer a mudança: ")
+            print("-" * 20)   
+            for i in produtos: #TOMA ESSE FOR E ELSE JUNTO AI FODASSE, AHAHAHHAHAHAAAHHHAHAH
+                if i.get_nome() == p:
+                    i.set_preco()
+                    break
             else:
-                print("Digite uma opção Válida!")
-    else:
-        print("Senha invalida!")
-        cont += 1
+                print("Digite o nome de um produto cadastrado!")
+        else:
+            print("Não há produtos cadastrados!")
 
-if cont == 3:
-    print("Você atingiu o limite de tentativas!") #AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    #Muda o estoque do produto através do nome
+    elif op == 3:
+        if len(produtos) >= 1:
+            p = input("Digite o nome do produto que deseja fazer a mudança: ")
+            print("-" * 20)
+            for i in produtos:
+                if i.get_nome() == p:
+                    i.set_estoque()
+                    break
+            else:
+                print("Digite o nome de um produto cadastrado!")
+        else:
+            print("Não há produtos cadastrados!")
+
+
+    #Exibi a lista de produtos cadastrados
+    elif op == 4:
+        if len(produtos) >= 1:
+            for i in produtos:
+                i.exibir()
+        else:
+            print("Não há produtos cadastrados!")
+
+    elif op == 5:
+        if len(produtos) >= 1:
+            p = input("Digite o nome do produto que deseja aplicar o desconto: ")
+            print("-" * 20)
+            for i in produtos:
+                if i.get_nome() == p:
+                    i.desconto()
+                    break
+            else:
+                print("Digite o nome de um produto cadastrado!")
+            
+            
+
+    elif op == 0:
+        break
+
+    else:
+        print("Digite uma opção Válida!")
