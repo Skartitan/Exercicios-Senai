@@ -101,23 +101,16 @@ class ProdutoEletronico(Produto):
         return self.__garantia
 
     def set_garantia_meses(self,data):
-        if isinstance(self,data):
+        if isinstance(data, date):
             self.__garantia = data
         else:
             print("garantia deve ser um objeto date(aaaa,mm,dd)")
 
+    def exibir(self):
+        super().exibir()
+        print(f"Garantia: {self.__garantia}")      
 
-
-
-
-
-
-
-
-
-            
-
-produtos = [] #Salva os produtos cadastrados em um vetor
+produtos = [] #Cria um vetor para os produtos
 
 while True:
     #Te da as opções disponiveis
@@ -133,22 +126,36 @@ while True:
 
     #So adiciona novos produtos, nem tão simples
     if op == 1:
+        opp = int(input("1 - Produto\n" 
+                    "2 - Perecivel\n" 
+                    "3 - Eletronico\n"
+                    "Digite o tipo de Produto que deseja cadastrar: \n"))
+        
         n = input("Digite o nome do item: ")
         p = float(input("Digite o preço do item: "))
         est = int(input("Digite a quantidade do estoque: "))
-        if len(n) >= 2 and len(n) <= 100 and p >= 0 and est >= 0: #Não achei nenhuma forma melhor pra fazer isso aq
-            produtos.append(Produto(n,p,est))
-        else:
-            print("Não foi possivel adicionar seu produto!\n"
-                "Requisitos: Nome - 2 a 100 caracteres -- preço >= 0 -- Estoque >= 0")
+        if len(n) >= 2 and len(n) <= 100 and p >= 0 and est >= 0:
+            if opp == 1:
+                    produtos.append(Produto(n,p,est))            
+            elif opp == 2:
+                a = int(input("Digite o ano do fim da garantia: "))
+                m = int(input("Digite o mes do fim da garantia: "))
+                d = int(input("Digite o dia do fim da garantia: "))
+                g = date(a,m,d)
+                produtos.append(ProdutoPerecivel(n,p,est,g))
 
-    #ODEIO ESSA POHA, get_nome serve para puxar fora da função, eu nao estou louco, VOCE ESTA
-    #Muda o preço do produto através do nome
+            elif opp == 3:
+                a = int(input("Digite o ano do fim da garantia: "))
+                m = int(input("Digite o mes do fim da garantia: "))
+                d = int(input("Digite o dia do fim da garantia: "))
+                g = date(a,m,d)
+                produtos.append(ProdutoEletronico(n,p,est,g))
+   
     elif op == 2:
         if len(produtos) >= 1:
             p = input("Digite o nome do produto que deseja fazer a mudança: ")
             print("-" * 20)   
-            for i in produtos: #TOMA ESSE FOR E ELSE JUNTO AI FODASSE, AHAHAHHAHAHAAAHHHAHAH
+            for i in produtos: 
                 if i.get_nome() == p:
                     i.set_preco()
                     break
@@ -190,8 +197,6 @@ while True:
                     break
             else:
                 print("Digite o nome de um produto cadastrado!")
-            
-            
 
     elif op == 0:
         break
