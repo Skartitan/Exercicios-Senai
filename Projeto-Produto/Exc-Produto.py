@@ -121,9 +121,41 @@ class ProdutoEletronico(Produto):
         super().exibir()
         print(f"Garantia: {self.__garantia}")
 
+class ProdutoDigital(Produto):
+    def __init__(self):
+        super().__init__()
+        self.__formato = ""
+        self.__tamanho_mb = 0
+        self.set_formato()
+        self.set_tamanho()
+
+    def get_formato(self):
+        return self.__formato
+
+    def get_tamanho(self):
+        return self.__tamanho_mb
+
+    def set_formato(self):
+        formato = input("Digite o formato do Produto: ")
+        if len(formato) > 0:
+            self.__formato = formato
+        else:
+            print("O Formato deve seguir os exemplos: (PDF - MP4 - EXE)")
+
+    def set_tamanho(self):
+        tamanho = int(input("Digite o tamanho do Produto: "))
+        if tamanho > 0:
+            self.__tamanho_mb = tamanho
+        else:
+            print("O tamanho deve ser maior que 0!")
+
+    def exibir(self):
+        super().exibir()
+        print(f"Formato: {self.__formato}")
+        print(f"Tamanho Mb: {self.__tamanho_mb}")
+        
 while True:
     print("-" * 80) 
-    #Te da as opções disponiveis
     op = int(input("1 - Cadastrar Produto\n" \
                 "2 - Mudar preço\n"
                 "3 - Mudar estoque\n"
@@ -133,19 +165,22 @@ while True:
             "Digite a opção que deseja: "))
     print("-" * 80)
 
-    if op == 1: #Define o tipo de produto que deseja cadastrar
+    if op == 1: 
         opp = int(input("1 - Produto\n" 
                     "2 - Perecivel\n" 
-                    "3 - Eletronico\n"
+                    "3 - Eletronico\n" \
+                    "4 - Digital\n"
                     "Digite o tipo de Produto que deseja cadastrar: \n"))
         print("-" * 80)
 
         if opp == 1:
-                produtos.append(Produto())            
+            produtos.append(Produto())            
         elif opp == 2:
-                produtos.append(ProdutoPerecivel())
+            produtos.append(ProdutoPerecivel())
         elif opp == 3:
-                produtos.append(ProdutoEletronico())
+            produtos.append(ProdutoEletronico())
+        elif opp == 4:
+            produtos.append(ProdutoDigital())
 
     if op == 2:
         if len(produtos) >= 1:
