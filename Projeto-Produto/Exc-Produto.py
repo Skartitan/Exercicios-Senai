@@ -1,5 +1,12 @@
 from datetime import date
 
+##########################
+#PROBLEMAS NAO RESOLVIDOS#
+##########################
+# Sempre que da erro em algum dos set, ele fala o erro e continua setando os outros deixando o campo em vazio
+
+##########################
+
 def set_data(): #Função caso eu precisa adicionar uma data
     a = int(input("Digite o ano do fim da garantia: "))
     m = int(input("Digite o mes do fim da garantia: "))
@@ -69,6 +76,7 @@ class Produto:
 
     #Exibe todos os atributos de um produto
     def exibir(self): 
+        print("-" * 80)
         print(f"Nome: {self.__nome}")
         print(f"Preço: {self.__preco:.2f}")
         print(f"Estoque: {self.__estoque}")
@@ -125,10 +133,6 @@ class ProdutoPerecivel(Produto):
     def exibir(self):
         super().exibir()
         print(f"Validade: {self.__validade}")
-        if self.esta_vencido():
-            print("Produto Vencido!")
-        else:
-            print("Produto dentro do prazo.")
 
 
 
@@ -218,6 +222,27 @@ while True:
 
         elif opp == 3:
                 produtos.append(ProdutoEletronico())
+
+    if op == 2:
+        if len(produtos) >= 1:
+            for i in produtos:
+                print(f"{i.get_nome()}")
+            busca = input("Digite o nome do produto que deseja:")
+            for i in produtos:
+                if busca == i.get_nome():
+                    i.set_preco()
+                    
+    if op == 3:
+        if len(produtos) >= 1:
+            for i in produtos:
+                print(f"{i.get_nome()}")
+            busca = input("Digite o nome do produto que deseja:")
+            for i in produtos:
+                if busca == i.get_nome():
+                    i.set_estoque()
+
+
+
 
 
     if op == 4:
