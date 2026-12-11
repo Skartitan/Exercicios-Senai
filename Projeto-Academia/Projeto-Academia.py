@@ -1,9 +1,9 @@
 class Aluno:
-    def __init__(self,nome,idade,peso,mensalidade):
-        self.__nome = nome
-        self.__idade = idade
-        self.__peso = peso
-        self.__mensalidade = mensalidade
+    def __init__(self):
+        self.__nome = ""
+        self.__idade = 0
+        self.__peso = 0
+        self.__mensalidade = 0
 
     def get_nome(self):
         return self.__nome
@@ -15,5 +15,5 @@ class Aluno:
         return self.__mensalidade
 
     def set_nome(self):
-        n = input("Digite o nome do aluno: ")
-        i = int(input())
+        if len(nome) >= 2 and len(nome) <= 100:
+            nome = input("Digite o nome do aluno: ")

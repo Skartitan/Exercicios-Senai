@@ -22,6 +22,21 @@ def busca_produto():
     busca = input("Digite o nome do produto que deseja:")
     return busca
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 class Produto:
     def __init__(self):
         self.__nome = ""
@@ -75,6 +90,25 @@ class Produto:
         else:
             print("Digite um valor válido para o desconto!")
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 class ProdutoPerecivel(Produto):
     def __init__(self):
         super().__init__()
@@ -98,6 +132,26 @@ class ProdutoPerecivel(Produto):
         super().exibir()
         print(f"Validade: {self.__validade}")
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 class ProdutoEletronico(Produto):
     def __init__(self):
         super().__init__()
@@ -120,6 +174,22 @@ class ProdutoEletronico(Produto):
     def exibir(self):
         super().exibir()
         print(f"Garantia: {self.__garantia}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class ProdutoDigital(Produto):
     def __init__(self):
@@ -153,7 +223,67 @@ class ProdutoDigital(Produto):
         super().exibir()
         print(f"Formato: {self.__formato}")
         print(f"Tamanho Mb: {self.__tamanho_mb}")
-        
+
+class ProdutoAlimenticio(Produto):
+    def __init__(self):
+        super().__init__()
+        self.__calorias_por_porcao = 0
+        self.set_calorias()
+
+    def get_calorias(self):
+        return self.__calorias_por_porcao
+
+    def set_calorias(self):
+        calorias = int(input("Digite a calorias do Produto: "))
+        if calorias >= 0:
+            self.__calorias_por_porcao = calorias
+        else:
+            print("A calorias não pode ser abaixo de 0!")
+
+    def exibir(self):
+        super().exibir()
+        print(f"Calorias: {self.__calorias_por_porcao}")
+
+class ProdutoOrganico(ProdutoAlimenticio):
+    def __init__(self):
+        super().__init__()
+        self.__certificadora = ""
+        self.set_certificadora()
+
+    def get_certificadora(self):
+        return self.__certificadora
+
+    def set_certificadora(self):
+        cert = input("Digite a certificadora do Produto: ")
+        if len(cert) > 0:
+            self.__certificadora = cert
+        else:
+            print("A certificadora deve conter pelo menos 1 caractere!")
+
+    def exibir(self):
+        super().exibir()
+        print(f"Certificadora: {self.__certificadora}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 while True:
     print("-" * 80) 
     op = int(input("1 - Cadastrar Produto\n" \
@@ -168,8 +298,10 @@ while True:
     if op == 1: 
         opp = int(input("1 - Produto\n" 
                     "2 - Perecivel\n" 
-                    "3 - Eletronico\n" \
-                    "4 - Digital\n"
+                    "3 - Eletronico\n" 
+                    "4 - Digital\n" 
+                    "5 - Alimenticio\n" 
+                    "6 - Organico\n" 
                     "Digite o tipo de Produto que deseja cadastrar: \n"))
         print("-" * 80)
 
@@ -181,6 +313,10 @@ while True:
             produtos.append(ProdutoEletronico())
         elif opp == 4:
             produtos.append(ProdutoDigital())
+        elif opp == 5:
+            produtos.append(ProdutoAlimenticio())
+        elif opp == 6:
+            produtos.append(ProdutoOrganico())
 
     if op == 2:
         if len(produtos) >= 1:
