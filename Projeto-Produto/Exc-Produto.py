@@ -318,15 +318,20 @@ while True:
             produtos.append(ProdutoOrganico())
 
     if op == 2:
+        if len(produtos) > 0:
             i = busca_produto()
             produtos[i].Atualizar_At()
+        else:
+            print("-" * 80)
+            print("Não há Produtos Cadastrados!")
 
     if op == 3:
-        i = busca_produto()
-        produtos[i].desconto()
-    else:
-        print("-" * 80)
-        print("Produto não cadastrado!")
+        if len(produtos) > 0:
+            i = busca_produto()
+            produtos[i].desconto()
+        else:
+            print("-" * 80)
+            print("Não há produtos cadastrado!")
 
     if op == 4:
         if len(produtos) >= 1:
