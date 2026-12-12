@@ -20,22 +20,19 @@ def busca_produto():
     for i in produtos:
         print(f"{i.get_nome()}")
     busca = input("Digite o nome do produto que deseja:")
-    return busca
+    for i,p in enumerate(produtos):
+        if p.get_nome() == busca: 
+            return i
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+def escolha_Tipo():
+    opp = int(input(  "1 - Produto\n" 
+                "2 - Perecivel\n" 
+                "3 - Eletronico\n" 
+                "4 - Digital\n" 
+                "5 - Alimenticio\n" 
+                "6 - Organico\n" 
+                "Digite o tipo de Produto que deseja cadastrar: \n"))
+    return opp
 
 class Produto:
     def __init__(self):
@@ -90,24 +87,20 @@ class Produto:
         else:
             print("Digite um valor válido para o desconto!")
 
+    def Atualizar_At(self):
+        At = int(input("1 - Nome\n" 
+            "2 - Preço\n" 
+            "3 - Estoque\n" 
+            "Digite o Atributo que deseja alterar: "))
+        self.escolha_At(At)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    def escolha_At(self,At):
+        if At == 1:
+            self.set_nome()
+        elif At == 2:
+            self.set_preco()
+        elif At == 3:
+            self.set_estoque()
 
 class ProdutoPerecivel(Produto):
     def __init__(self):
@@ -132,25 +125,18 @@ class ProdutoPerecivel(Produto):
         super().exibir()
         print(f"Validade: {self.__validade}")
 
+    def Atualizar_At(self):
+        At = int(input("1 - Nome\n" 
+            "2 - Preço\n" 
+            "3 - Estoque\n" 
+            "4 - Validade\n" 
+            "Digite o Atributo que deseja alterar: "))
+        self.escolha_At(At)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    def escolha_At(self, At):
+        super().escolha_At(At)
+        if  At == 4:
+            self.set_data_validade()
 
 class ProdutoEletronico(Produto):
     def __init__(self):
@@ -175,21 +161,18 @@ class ProdutoEletronico(Produto):
         super().exibir()
         print(f"Garantia: {self.__garantia}")
 
+    def Atualizar_At(self):
+        At = int(input("1 - Nome\n" 
+            "2 - Preço\n" 
+            "3 - Estoque\n" 
+            "4 - Garantia\n" 
+            "Digite o Atributo que deseja alterar: "))
+        self.escolha_At(At)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    def escolha_At(self, At):
+        super().escolha_At(At)
+        if At == 4:
+            self.set_garantia_meses()
 
 class ProdutoDigital(Produto):
     def __init__(self):
@@ -224,6 +207,22 @@ class ProdutoDigital(Produto):
         print(f"Formato: {self.__formato}")
         print(f"Tamanho Mb: {self.__tamanho_mb}")
 
+    def Atualizar_At(self):
+        At = int(input("1 - Nome\n" 
+            "2 - Preço\n" 
+            "3 - Estoque\n" 
+            "4 - Formato\n" 
+            "5 - Tamanho\n" 
+            "Digite o Atributo que deseja alterar: "))
+        self.escolha_At(At)
+
+    def escolha_At(self, At):
+        super().escolha_At(At)
+        if At == 4:
+            self.set_formato()
+        if At == 5:
+            self.set_tamanho()
+
 class ProdutoAlimenticio(Produto):
     def __init__(self):
         super().__init__()
@@ -243,6 +242,19 @@ class ProdutoAlimenticio(Produto):
     def exibir(self):
         super().exibir()
         print(f"Calorias: {self.__calorias_por_porcao}")
+
+    def Atualizar_At(self):
+        At = int(input("1 - Nome\n" 
+            "2 - Preço\n" 
+            "3 - Estoque\n" 
+            "4 - Calorias\n" 
+            "Digite o Atributo que deseja alterar: "))
+        self.escolha_At(At)
+
+    def escolha_At(self, At):
+        super().escolha_At(At)
+        if At == 4:
+            self.set_calorias()
 
 class ProdutoOrganico(ProdutoAlimenticio):
     def __init__(self):
@@ -264,45 +276,32 @@ class ProdutoOrganico(ProdutoAlimenticio):
         super().exibir()
         print(f"Certificadora: {self.__certificadora}")
 
+    def Atualizar_At(self):
+        At = int(input("1 - Nome\n" 
+            "2 - Preço\n" 
+            "3 - Estoque\n" 
+            "4 - Calorias\n" 
+            "5 - Certificadora\n" 
+            "Digite o Atributo que deseja alterar: "))
+        self.escolha_At(At)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    def escolha_At(self, At):
+        super().escolha_At(At)
+        if At == 5:
+            self.set_certificadora()
+        
 while True:
     print("-" * 80) 
     op = int(input("1 - Cadastrar Produto\n" \
-                "2 - Mudar preço\n"
-                "3 - Mudar estoque\n"
+                "2 - Atualizar Produto\n"
+                "3 - Aplicar Desconto\n"
                 "4 - Mostrar produtos\n"
-                "5 - Aplicar Desconto\n"
                 "0 - Sair\n"
             "Digite a opção que deseja: "))
     print("-" * 80)
 
     if op == 1: 
-        opp = int(input("1 - Produto\n" 
-                    "2 - Perecivel\n" 
-                    "3 - Eletronico\n" 
-                    "4 - Digital\n" 
-                    "5 - Alimenticio\n" 
-                    "6 - Organico\n" 
-                    "Digite o tipo de Produto que deseja cadastrar: \n"))
+        opp = escolha_Tipo()
         print("-" * 80)
 
         if opp == 1:
@@ -319,41 +318,20 @@ while True:
             produtos.append(ProdutoOrganico())
 
     if op == 2:
-        if len(produtos) >= 1:
-            busca = busca_produto()
-            for i in produtos:
-                if busca == i.get_nome():
-                    i.set_preco()
-                    break
-            else:
-                print("-" * 80)
-                print("Produto não cadastrado!")
+            i = busca_produto()
+            produtos[i].Atualizar_At()
+
     if op == 3:
-        if len(produtos) >= 1:
-            busca = busca_produto()
-            for i in produtos:
-                if busca == i.get_nome():
-                    i.set_estoque()
-                    break
-            else:
-                print("-" * 80)
-                print("Produto não cadastrado!")
+        i = busca_produto()
+        produtos[i].desconto()
+    else:
+        print("-" * 80)
+        print("Produto não cadastrado!")
 
     if op == 4:
-            if len(produtos) >= 1:
-                for i in produtos:
-                    i.exibir()
-            else:
-                print("-" * 80)
-                print("Não há produtos cadastrados!")
-
-    if op == 5:
         if len(produtos) >= 1:
-            busca = busca_produto()
             for i in produtos:
-                if busca == i.get_nome():
-                    i.desconto()
-                    break
-            else:
-                print("-" * 80)
-                print("Produto não cadastrado!")
+                i.exibir()
+        else:
+            print("-" * 80)
+            print("Não há produtos cadastrados!")
